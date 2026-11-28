@@ -363,9 +363,13 @@ def main():
                 best = err
         results["benchmark"] = {"rows": rows, "pareto_frontier": frontier}
         fig, ax = plt.subplots(figsize=(7, 4.5))
+        labelled = {n for _, _, n in frontier} | {"rk4_prior", "physics/eager", "history/eager",
+                                                  "direct/int8-dynamic"}
         for lat, err, name in pts:
-            ax.scatter(lat, err, color=COLORS.get(name.split("/")[0], "k"), s=25)
-            ax.annotate(name, (lat, err), fontsize=6, xytext=(3, 3), textcoords="offset points")
+            ax.scatter(lat, err, color=COLORS.get(name.split("/")[0], "k"), s=25,
+                       edgecolor="k" if name in labelled else "none")
+            if name in labelled:
+                ax.annotate(name, (lat, err), fontsize=7, xytext=(4, 4), textcoords="offset points")
         f = np.array([(a, b) for a, b, _ in frontier])
         ax.step(f[:, 0], f[:, 1], where="post", color="k", lw=1, label="Pareto frontier")
         ax.set(xscale="log", yscale="log", xlabel="MPC preview latency, 32 candidates × 30 steps (µs, median, 1 CPU thread)",

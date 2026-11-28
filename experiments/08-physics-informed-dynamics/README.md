@@ -6,6 +6,24 @@ known physics* predict its motion better, with less data and more robustly
 than learning the dynamics from scratch? And does better prediction make a
 model-predictive controller better?
 
+**Status:** measured and compared on one host (single-host; not yet
+independently reproduced). Headline findings, all on scenario-disjoint
+held-out data with 95% scenario-level bootstrap CIs:
+
+- A **history-conditioned residual** (GRU over 4 past steps + RK4 prior)
+  cut 10-step forecast error **85% vs RK4** and **49% [42, 54] vs the best
+  MLP**, with 36–52% gains on four extrapolation shifts and **no gain under
+  higher sensor noise**. It loses to memoryless models beyond ~60–70 steps.
+- The **memoryless physics residual did not beat a delta MLP** (H1, H2 not
+  supported). One-step training let 2/5 seeds diverge in rollout.
+- An **exact affine form of the RK4 prior** cut p95 latency 91% at
+  unchanged accuracy; int8 and MPS were slower.
+- In closed-loop MPC, 85% better prediction bought **+3.6 pp** task
+  success; integral feedback bought +14 pp.
+
+Read [REPORT.md](REPORT.md) for analysis and failure cases and
+[RESUME_EVIDENCE.md](RESUME_EVIDENCE.md) for claim-by-claim sources.
+
 Experiment 04 trained on 940 transitions from four scenarios of one plant;
 under payload and friction its 30-step forecast error was ~10× that of
 analytical RK4 (Experiment 05 diagnostic). Experiment 08 replaces that data

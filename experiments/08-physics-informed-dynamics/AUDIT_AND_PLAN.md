@@ -104,13 +104,14 @@ work.
 
 | # | Milestone | Depends on | Status |
 | --- | --- | --- | --- |
-| M1 | Randomized generator, policies, splits, manifest, validation, coverage diagnostics | — | in progress |
-| M2 | Vectorized baselines (no-change, const-vel, RK4-nominal, MuJoCo nominal/oracle) | M1 | planned |
-| M3 | Four model families + windows + train loop + checkpoints | M1 | planned |
-| M4 | **First valid learned benchmark** (one seed, default HPs, validation only) | M2, M3 | planned |
-| M5 | HPO on validation; freeze `selection.json` | M4 | planned |
-| M6 | Final study: 5 seeds, Exp A–C on test/OOD with cluster bootstrap | M5 | planned |
-| M7 | Exp D sample efficiency, Exp E ablations | M5 | planned |
-| M8 | Inference benchmark + Pareto | M6 | planned |
-| M9 | Closed-loop MPC vs PD/RK4-MPC | M6 | planned |
-| M10 | Report, figures, RESUME_EVIDENCE.md | all | planned |
+| M1 | Randomized generator, policies, splits, manifest, validation, coverage diagnostics | — | done (byte-identical rebuild) |
+| M2 | Vectorized baselines (no-change, const-vel, RK4-nominal, MuJoCo nominal/oracle) | M1 | done |
+| M3 | Four model families + windows + train loop + checkpoints | M1 | done |
+| M4 | **First valid learned benchmark** (one seed, default HPs, validation only) | M2, M3 | done |
+| M5 | HPO on validation; freeze `selection.json` | M4 | done (amended 2026-11-28: early stopping removed, validation evidence) |
+| M6 | Final study: 5 seeds, Exp A–C on test/OOD with cluster bootstrap | M5 | done (104/104 runs) |
+| M7 | Exp D sample efficiency, Exp E ablations | M5 | done |
+| M8 | Inference benchmark + Pareto | M6 | done |
+| M9 | Closed-loop MPC vs PD/RK4-MPC | M6 | done (1,350 episodes) |
+| M10 | Report, figures, RESUME_EVIDENCE.md | all | done |
+| M11 | Independent clean-checkout reproduction | M10 | open |

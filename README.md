@@ -79,6 +79,7 @@ interfaces, assumptions, commands, and evidence must remain documented.
 | [03 — Forward dynamics](experiments/03-forward-dynamics/README.md) | Complete; six-adapter simulated comparison reproduced from its clean evaluator commit |
 | [04 — Learned dynamics](experiments/04-learned-dynamics/README.md) | Complete for the frozen simulation scope. Original and independent same-host evidence published. |
 | 05 — Model predictive control | Planned |
+| [08 — Physics-informed learned dynamics](experiments/08-physics-informed-dynamics/README.md) | Measured on one host; domain-randomized data, 4 model families, OOD, sample-efficiency, latency and closed-loop results; not yet independently reproduced |
 | 06 — Visual and latent prediction | Planned |
 | 07 — Temporal hierarchy | Planned |
 
