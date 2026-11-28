@@ -9,6 +9,7 @@ unobserved disturbance. Predictors receive only the nominal context and
 uv run python experiments/08-physics-informed-dynamics/scripts/run_control.py --final
 """
 import argparse
+import os
 from concurrent.futures import ProcessPoolExecutor
 import json
 import time
@@ -36,7 +37,8 @@ CONDITIONS = {
 WEIGHTS = dict(position=1.0, velocity=0.10, effort=0.002, terminal_position=20.0)  # Stage 5 locked
 PD_GAINS = dict(kp=2.0, kd=1.3)                                                    # Stage 1 locked
 INTEGRAL = dict(integral_gain=0.1, integral_limit_nm=0.12)                         # Stage 5 locked
-HORIZON, CANDIDATES, STEPS, CASES, LEARNED_SEEDS = 30, 32, 300, 30, (0, 1, 2)
+HORIZON, CANDIDATES, STEPS, LEARNED_SEEDS = 30, 32, 300, (0, 1, 2)
+CASES = int(os.environ.get("EXP08_CONTROL_CASES", 30))  # override only for dry runs
 TOL = dict(position_tolerance_rad=0.05, velocity_tolerance_rad_s=0.10, hold_steps=25)
 
 
@@ -70,7 +72,9 @@ def _init():
 def _model(run_id):
     if run_id not in _MODELS:
         from physics_informed_dynamics.training import load_checkpoint
-        _MODELS[run_id] = load_checkpoint(RESULTS / "study-v1/runs" / run_id / "checkpoint")[0]
+        model = load_checkpoint(RESULTS / "study-v1/runs" / run_id / "checkpoint")[0]
+        model.fused_prior = True  # exact affine RK4 prior (see benchmark); same predictions
+        _MODELS[run_id] = model
     return _MODELS[run_id]
 
 

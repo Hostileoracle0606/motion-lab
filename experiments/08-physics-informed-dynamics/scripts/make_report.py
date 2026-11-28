@@ -16,7 +16,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from physics_informed_dynamics.experiment import FINAL_SPLITS, RESULTS
+from physics_informed_dynamics.experiment import DATASET, FINAL_SPLITS, RESULTS
 from physics_informed_dynamics.stats import bootstrap_rmse, paired_relative_reduction, seed_summary
 from physics_informed_dynamics.study import AUX_SEEDS, FRACTIONS, MAIN_SEEDS, WIDTHS
 
@@ -193,7 +193,7 @@ def main():
            " | Physics vs RK4 | History vs Physics |",
            "| --- | --- | ---: | ---: | " + " | ".join("---:" for _ in FAMILIES) + " | ---: | ---: |"]
     exp_c = {}
-    manifest = json.loads((RESULTS.parent / "data/dataset-v1/manifest.json").read_text())
+    manifest = json.loads((DATASET / "manifest.json").read_text())
     for sp in FINAL_SPLITS:
         cl = np.load(EVAL / sp / "windows.npz")["roll_cluster"]
         row = {"kind": manifest["splits"][sp]["kind"]}
@@ -337,7 +337,8 @@ def main():
     bench_path = RESULTS / "benchmark-v1.json"
     if bench_path.exists():
         bench = json.loads(bench_path.read_text())
-        rows = bench["rows"]
+        failed = [r for r in bench["rows"] if "failed" in r]
+        rows = [r for r in bench["rows"] if "failed" not in r]
         md += ["", "## Inference benchmark", "",
                f"Hardware: {bench['provenance']['chip']}, {bench['provenance']['platform']}, torch "
                f"{bench['provenance']['torch']}. {bench['warmup']} warm-up + {bench['repeats']} timed calls per cell.", "",
@@ -350,6 +351,7 @@ def main():
                       f"{r['size_bytes'] / 1024:.1f} | {t['step_b1']['median_us']:.1f} / {t['step_b1']['p95_us']:.1f} | "
                       f"{t['step_b4096']['throughput_rows_per_s']:.3g} | {t['mpc_preview_32x30']['median_us']:.0f} | "
                       f"{'n/a' if acc is None else f'{acc:.4f}'} |")
+        md += [f"| {r['variant']} | {r['device']} | — | — | — | failed: {r['failed'][:60]} | — | — | — |" for r in failed]
         cpu1 = [r for r in rows if r["device"] == "cpu" and r["threads"] == 1 and "accuracy_test_id" in r]
         pts = sorted((r["timings"]["mpc_preview_32x30"]["median_us"], r["accuracy_test_id"]["rollout10_position_rmse"],
                       r["variant"]) for r in cpu1)

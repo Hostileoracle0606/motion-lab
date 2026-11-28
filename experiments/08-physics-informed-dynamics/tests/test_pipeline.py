@@ -194,3 +194,13 @@ def test_cluster_bootstrap_and_paired_reduction():
     assert same["estimate"] == 0.0 and same["ci_low"] == same["ci_high"] == 0.0
     better = paired_relative_reduction(sq * 0.25, sq, clusters, draws=200)
     assert better["estimate"] == pytest.approx(0.5)
+
+
+def test_fused_rk4_prior_is_the_same_map():
+    from physics_informed_dynamics.physics import rk4_torch_fused
+    rng = np.random.default_rng(3)
+    s = torch.tensor(rng.uniform([-1.5, -6], [1.5, 6], size=(500, 2)))
+    u = torch.tensor(rng.uniform(-3, 3, size=500))
+    torch.testing.assert_close(rk4_torch_fused(s, u), rk4_torch(s, u), rtol=0, atol=1e-12)
+    s32, u32 = s.float(), u.float()
+    torch.testing.assert_close(rk4_torch_fused(s32, u32), rk4_torch(s32, u32), rtol=0, atol=2e-6)

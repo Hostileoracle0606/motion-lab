@@ -14,6 +14,7 @@ quantization (CPU Linear layers), MPS float32, and the width sweep.
 uv run python experiments/08-physics-informed-dynamics/scripts/benchmark.py --final
 """
 import argparse
+import copy
 import io
 import json
 import resource
@@ -25,7 +26,7 @@ import torch
 from physics_informed_dynamics.dataset import load_split
 from physics_informed_dynamics.evaluation import model_rollout, true_future
 from physics_informed_dynamics.experiment import DATASET, RESULTS
-from physics_informed_dynamics.physics import rk4_torch
+from physics_informed_dynamics.physics import rk4_torch, rk4_torch_fused
 from physics_informed_dynamics.provenance import provenance
 from physics_informed_dynamics.study import WIDTHS, load_selection
 from physics_informed_dynamics.training import HISTORY_MAX, load_checkpoint
@@ -42,7 +43,9 @@ class Traced(torch.nn.Module):
         super().__init__()
         self.model = model
         self.config = model.config
-        self.traced = torch.jit.trace(lambda s, u: model.step(s, u), example)
+        frozen = copy.deepcopy(model).eval().requires_grad_(False)
+        with torch.no_grad():
+            self.traced = torch.jit.trace(lambda s, u: frozen.step(s, u), example)
 
     def step(self, s, u, c=None):
         return self.traced(s, u)
@@ -158,26 +161,48 @@ def main():
             return torch.stack(outs, 1)
 
     record("rk4_prior", Prior(), "cpu", 1, "rk4")
+    fused_prior = Prior()
+    fused_prior.step = lambda s, u, c=None: rk4_torch_fused(s, u)
+    record("rk4_prior/fused", fused_prior, "cpu", 1, "rk4")
     for fam in ("direct", "delta", "physics", "history"):
         model, _ = load_checkpoint(runs / f"main/{fam}/s0/checkpoint")
         ctx = model.config.context if fam == "history" else 0
         record(f"{fam}/eager", model, "cpu", 1, fam, ctx)
         record(f"{fam}/eager", model, "cpu", 8, fam, ctx)
+        if fam == "history":
+            fused = copy.deepcopy(model)
+            fused.fused_prior = True
+            record(f"{fam}/fused-prior", fused, "cpu", 1, fam, ctx, notes="exact affine RK4 prior")
         if torch.backends.mps.is_available():
             record(f"{fam}/eager", model.to("mps"), "mps", 1, fam, ctx)
             model = model.to("cpu")
         if fam != "history":
             ex = (torch.zeros(4, 2), torch.zeros(4))
             record(f"{fam}/torchscript", Traced(model, ex), "cpu", 1, fam)
-            q = torch.ao.quantization.quantize_dynamic(model, {torch.nn.Linear}, dtype=torch.qint8)
-            record(f"{fam}/int8-dynamic", q, "cpu", 1, fam, notes="weights int8, activations fp32")
+            if model.config.uses_physics:
+                fused = copy.deepcopy(model)
+                fused.fused_prior = True
+                record(f"{fam}/fused-prior", fused, "cpu", 1, fam, notes="exact affine RK4 prior")
+                record(f"{fam}/fused-prior+torchscript", Traced(fused, ex), "cpu", 1, fam)
+            engines = torch.backends.quantized.supported_engines
+            try:
+                if "qnnpack" in engines:
+                    torch.backends.quantized.engine = "qnnpack"
+                q = torch.ao.quantization.quantize_dynamic(model, {torch.nn.Linear}, dtype=torch.qint8)
+                record(f"{fam}/int8-dynamic", q, "cpu", 1, fam,
+                       notes=f"weights int8, activations fp32, engine={torch.backends.quantized.engine}")
+            except Exception as error:  # retain the negative result
+                rows.append({"variant": f"{fam}/int8-dynamic", "device": "cpu", "threads": 1,
+                             "family": fam, "failed": repr(error), "supported_engines": engines})
+                print(f"{fam}/int8-dynamic FAILED {error!r}", flush=True)
     width = selection["families"]["physics"]["model"]["hidden"]
     for w in WIDTHS:
         rid = f"main/physics/s0" if w == width else f"compute/physics-w{w}/s0"
         path = runs / rid / "checkpoint"
         if path.exists():
             model, _ = load_checkpoint(path)
-            record(f"physics/width{w}", model, "cpu", 1, "physics", notes=rid)
+            model.fused_prior = True
+            record(f"physics/width{w}+fused", model, "cpu", 1, "physics", notes=rid)
     out = RESULTS / "benchmark-v1.json"
     out.write_text(json.dumps({"warmup": WARMUP, "repeats": REPEATS, "batches": BATCHES,
                                "rows": rows, "provenance": provenance(),

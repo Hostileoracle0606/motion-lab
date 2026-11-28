@@ -23,7 +23,7 @@ import numpy as np
 import torch
 from torch import nn
 
-from physics_informed_dynamics.physics import rk4_torch
+from physics_informed_dynamics.physics import rk4_torch, rk4_torch_fused
 
 
 FAMILIES = ("direct", "delta", "physics", "history")
@@ -121,6 +121,8 @@ class DynamicsModel(nn.Module):
             out_mean, out_std = normalizer.delta_mean, normalizer.delta_std
         self.register_buffer("o_mean", f32(out_mean))
         self.register_buffer("o_std", f32(out_std))
+        # Inference-only switch: evaluate the RK4 prior as its exact affine form.
+        self.fused_prior = False
         extra = config.context if config.family == "history" else 0
         self.head = _mlp(3 + extra, config.hidden, config.depth, 2, config.activation, config.dropout)
         if config.family == "history":
@@ -134,7 +136,7 @@ class DynamicsModel(nn.Module):
         if self.config.family == "direct":
             return torch.zeros_like(s)
         if self.config.uses_physics:
-            return rk4_torch(s, u)
+            return rk4_torch_fused(s, u) if self.fused_prior else rk4_torch(s, u)
         return s
 
     def context(self, obs_hist: torch.Tensor, act_hist: torch.Tensor) -> torch.Tensor | None:

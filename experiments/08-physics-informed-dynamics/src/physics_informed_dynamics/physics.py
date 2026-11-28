@@ -57,3 +57,26 @@ def rk4_torch(states: torch.Tensor, actions: torch.Tensor) -> torch.Tensor:
         q = q + h * (v + 2 * k2q + 2 * k3q + k4q) / 6
         v = v + h * (k1v + 2 * k2v + 2 * k3v + k4v) / 6
     return torch.stack([q, v], dim=-1)
+
+
+def rk4_affine() -> tuple[np.ndarray, np.ndarray]:
+    """Exact affine form of the nominal RK4 step: s' = A s + B u.
+
+    RK4 applied to a linear ODE with held input is linear in (s, u), so the
+    five substeps collapse into one 2x2 matrix and one input vector. Built
+    by pushing the basis states and a unit torque through ``rk4_numpy``.
+    """
+    zero = np.zeros(2)
+    A = np.stack([rk4_numpy(np.eye(2)[i][None], np.zeros(1))[0] for i in range(2)], axis=1)
+    B = rk4_numpy(zero[None], np.ones(1))[0]
+    return A, B
+
+
+_A, _B = rk4_affine()
+
+
+def rk4_torch_fused(states: torch.Tensor, actions: torch.Tensor) -> torch.Tensor:
+    """Same map as ``rk4_torch`` as a single affine op (inference optimization)."""
+    A = torch.as_tensor(_A, dtype=states.dtype, device=states.device)
+    B = torch.as_tensor(_B, dtype=states.dtype, device=states.device)
+    return states @ A.T + actions[..., None] * B
