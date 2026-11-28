@@ -13,6 +13,7 @@ by every predictor, so comparisons are paired.
 uv run python experiments/08-physics-informed-dynamics/scripts/evaluate.py --final
 """
 import argparse
+from concurrent.futures import ProcessPoolExecutor
 import json
 from pathlib import Path
 
@@ -53,60 +54,84 @@ def region_summary(one_sq, masks):
             for name, m in masks.items()}
 
 
+def evaluate_split(split: str, threads: int, baselines_only: bool) -> dict:
+    """Evaluate one split; baseline results are cached in <split>/baselines.json.
+
+    Baselines do not depend on any trained model, so they can be computed
+    while training is still running (``--baselines-only``) and reused.
+    """
+    set_threads(threads)
+    episodes = load_split(DATASET, split)
+    one = make_windows(episodes, HISTORY_MAX, 1)
+    roll = make_windows(episodes, HISTORY_MAX, ROLLOUT_H, stride=ROLLOUT_STRIDE)
+    d = OUT / split
+    d.mkdir(parents=True, exist_ok=True)
+    scen = {s: i for i, s in enumerate(sorted({e.scenario_id for e in episodes}))}
+    masks = region_masks(one)
+    np.savez(d / "windows.npz",
+             one_cluster=np.array([scen[episodes[i].scenario_id] for i in one.episode_index]),
+             roll_cluster=np.array([scen[episodes[i].scenario_id] for i in roll.episode_index]),
+             **{f"region:{k}": v for k, v in masks.items()})
+    one_true, roll_true = true_future(one, 1), true_future(roll, ROLLOUT_H)
+    entry = {"one_step_windows": len(one), "rollout_windows": len(roll),
+             "scenarios": len(scen), "episodes": len(episodes), "predictors": {}}
+    cache = d / "baselines.json"
+    if cache.exists():
+        entry["predictors"].update(json.loads(cache.read_text()))
+    else:
+        cached = {}
+        for name in BASELINES + REFERENCES:
+            s, arrays = errors_record(baseline_rollout(name, one, 1), one_true,
+                                      baseline_rollout(name, roll, ROLLOUT_H), roll_true)
+            s["regions"] = region_summary(arrays["one_step_sq"], masks)
+            cached[name] = {"kind": "reference" if name in REFERENCES else "baseline", **s}
+            np.savez(d / f"{name}.npz", **arrays)
+        cache.write_text(json.dumps(cached) + "\n")
+        entry["predictors"].update(cached)
+    if baselines_only:
+        return entry
+    runs = sorted(p.parent for p in (RESULTS / "study-v1/runs").glob("**/checkpoint/config.json"))
+    for run in runs:
+        run_id = str(run.parent.relative_to(RESULTS / "study-v1/runs"))
+        model, meta = load_checkpoint(run)
+        s, arrays = errors_record(model_rollout(model, one, 1), one_true,
+                                  model_rollout(model, roll, ROLLOUT_H), roll_true)
+        s["regions"] = region_summary(arrays["one_step_sq"], masks)
+        entry["predictors"][run_id] = {"kind": "learned", "group": meta["run"]["group"],
+                                       "parameters": model.parameter_count(), **s}
+        if run_id.startswith("main/"):
+            np.savez(d / f"{run_id.replace('/', '__')}.npz", **arrays)
+    print(f"{split}: {len(one)} one-step, {len(roll)} rollout windows, {len(runs)} runs", flush=True)
+    return entry
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--final", action="store_true", help="permit reading test/OOD splits")
-    parser.add_argument("--threads", type=int, default=8)
+    parser.add_argument("--workers", type=int, default=4, help="splits evaluated in parallel")
+    parser.add_argument("--threads", type=int, default=2, help="torch threads per worker")
+    parser.add_argument("--baselines-only", action="store_true",
+                        help="compute and cache model-independent baselines only")
     parser.add_argument("--splits", nargs="*", default=None)
     args = parser.parse_args()
     if not args.final:
         raise SystemExit("final evaluation reads test/OOD data: pass --final after freezing selection")
     selection = load_selection(RESULTS / "selection.json")
-    set_threads(args.threads)
-    runs = sorted(p.parent for p in (RESULTS / "study-v1/runs").glob("**/checkpoint/config.json"))
+    splits = args.splits or ["validation", *FINAL_SPLITS]
+    with ProcessPoolExecutor(args.workers) as pool:
+        entries = dict(zip(splits, pool.map(evaluate_split, splits, [args.threads] * len(splits),
+                                            [args.baselines_only] * len(splits))))
+    if args.baselines_only:
+        print("baselines cached for", ", ".join(splits))
+        return
     roster = json.loads((RESULTS / "study-v1/roster.json").read_text())
+    runs = list((RESULTS / "study-v1/runs").glob("**/checkpoint/config.json"))
     failures = sorted(str(p.parent.relative_to(RESULTS / "study-v1/runs"))
                       for p in (RESULTS / "study-v1/runs").glob("**/failure.json"))
-    summary_path = OUT / "summary.json"
-    summary = json.loads(summary_path.read_text()) if summary_path.exists() else {}
-    summary.update({"selection_sha": selection["provenance"]["git_commit"],
-                    "declared_runs": len(roster), "trained_runs": len(runs),
-                    "failed_runs": failures, "provenance": provenance()})
-    summary.setdefault("splits", {})
-    for split in args.splits or ["validation", *FINAL_SPLITS]:
-        episodes = load_split(DATASET, split)
-        one = make_windows(episodes, HISTORY_MAX, 1)
-        roll = make_windows(episodes, HISTORY_MAX, ROLLOUT_H, stride=ROLLOUT_STRIDE)
-        d = OUT / split
-        d.mkdir(parents=True, exist_ok=True)
-        scen = {s: i for i, s in enumerate(sorted({e.scenario_id for e in episodes}))}
-        masks = region_masks(one)
-        np.savez(d / "windows.npz",
-                 one_cluster=np.array([scen[episodes[i].scenario_id] for i in one.episode_index]),
-                 roll_cluster=np.array([scen[episodes[i].scenario_id] for i in roll.episode_index]),
-                 **{f"region:{k}": v for k, v in masks.items()})
-        one_true, roll_true = true_future(one, 1), true_future(roll, ROLLOUT_H)
-        entry = summary["splits"].setdefault(split, {"predictors": {}})
-        entry.update(one_step_windows=len(one), rollout_windows=len(roll),
-                     scenarios=len(scen), episodes=len(episodes))
-        for name in BASELINES + REFERENCES:
-            s, arrays = errors_record(baseline_rollout(name, one, 1), one_true,
-                                      baseline_rollout(name, roll, ROLLOUT_H), roll_true)
-            s["regions"] = region_summary(arrays["one_step_sq"], masks)
-            entry["predictors"][name] = {"kind": "reference" if name in REFERENCES else "baseline", **s}
-            np.savez(d / f"{name}.npz", **arrays)
-        for run in runs:
-            run_id = str(run.parent.relative_to(RESULTS / "study-v1/runs"))
-            model, meta = load_checkpoint(run)
-            s, arrays = errors_record(model_rollout(model, one, 1), one_true,
-                                      model_rollout(model, roll, ROLLOUT_H), roll_true)
-            s["regions"] = region_summary(arrays["one_step_sq"], masks)
-            entry["predictors"][run_id] = {"kind": "learned", "group": meta["run"]["group"],
-                                           "parameters": model.parameter_count(), **s}
-            if run_id.startswith("main/"):
-                np.savez(d / f"{run_id.replace('/', '__')}.npz", **arrays)
-        print(f"{split}: {len(one)} one-step, {len(roll)} rollout windows, {len(runs)} runs", flush=True)
-        summary_path.write_text(json.dumps(summary, indent=1) + "\n")
+    summary = {"selection_sha": selection["provenance"]["git_commit"],
+               "declared_runs": len(roster), "trained_runs": len(runs),
+               "failed_runs": failures, "provenance": provenance(), "splits": entries}
+    (OUT / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
 
 
 if __name__ == "__main__":
