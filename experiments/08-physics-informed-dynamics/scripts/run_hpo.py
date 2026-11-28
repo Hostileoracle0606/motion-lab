@@ -20,7 +20,8 @@ out.parent.mkdir(parents=True, exist_ok=True)
 if out.exists():
     raise SystemExit(f"refusing to overwrite {out}")
 tw, vw, norm, _ = training_data()
-result = successive_halving(args.family, tw, vw, norm, trials=args.trials)
+result = successive_halving(args.family, tw, vw, norm, trials=args.trials,
+                            journal=out.with_suffix('.journal.jsonl'))
 result["provenance"] = provenance()
 out.write_text(json.dumps(result, indent=1) + "\n")
 print("best", result["best"])
