@@ -1,0 +1,156 @@
+{
+ "frozen": true,
+ "families": {
+  "direct": {
+   "model": {
+    "family": "direct",
+    "hidden": 256,
+    "depth": 3
+   },
+   "train": {
+    "learning_rate": 0.004430207662603497,
+    "weight_decay": 3.506906677289489e-06,
+    "batch_size": 128,
+    "train_horizon": 1
+   },
+   "full_data_updates_per_epoch": 827,
+   "hpo_val_rollout10": 0.44896704365257606
+  },
+  "delta": {
+   "model": {
+    "family": "delta",
+    "hidden": 128,
+    "depth": 3
+   },
+   "train": {
+    "learning_rate": 0.0030164167178143315,
+    "weight_decay": 1.3486282587407736e-06,
+    "batch_size": 256,
+    "train_horizon": 10
+   },
+   "full_data_updates_per_epoch": 414,
+   "hpo_val_rollout10": 0.37275942759978786
+  },
+  "physics": {
+   "model": {
+    "family": "physics",
+    "hidden": 128,
+    "depth": 3
+   },
+   "train": {
+    "learning_rate": 0.001967323378261867,
+    "weight_decay": 5.545745333813595e-07,
+    "batch_size": 256,
+    "train_horizon": 1
+   },
+   "full_data_updates_per_epoch": 414,
+   "hpo_val_rollout10": 0.3682125297901881
+  },
+  "history": {
+   "model": {
+    "family": "history",
+    "hidden": 128,
+    "depth": 4,
+    "history": 4,
+    "context": 8
+   },
+   "train": {
+    "learning_rate": 0.0007378896289875049,
+    "weight_decay": 0.00047022725126678096,
+    "batch_size": 256,
+    "train_horizon": 10
+   },
+   "full_data_updates_per_epoch": 414,
+   "hpo_val_rollout10": 2.472168803236084
+  }
+ },
+ "train_common": {
+  "max_epochs": 40,
+  "patience": 40,
+  "grad_clip": 10.0,
+  "device": "cpu"
+ },
+ "loss_design_decisions": {
+  "direct": {
+   "val_rollout10_by_train_horizon": {
+    "1": 0.4093546292416004,
+    "10": 0.468465707192458
+   },
+   "chosen_train_horizon": 1
+  },
+  "delta": {
+   "val_rollout10_by_train_horizon": {
+    "1": 0.36751687429841823,
+    "10": 0.36704765968077374
+   },
+   "chosen_train_horizon": 10
+  },
+  "physics": {
+   "val_rollout10_by_train_horizon": {
+    "1": 0.36042913148601663,
+    "10": 0.36751640418187326
+   },
+   "chosen_train_horizon": 1
+  },
+  "history": {
+   "val_rollout10_by_train_horizon": {
+    "1": 2.5659937128298305,
+    "10": 0.09998195666997038
+   },
+   "chosen_train_horizon": 10
+  }
+ },
+ "rule": "lowest validation 10-step rollout loss; test/OOD splits unread",
+ "provenance": {
+  "git_commit": "a393eeece5b8f0561eac75eb476bee2b041cf67e",
+  "git_branch": "codex/experiment-08-physics-informed-dynamics",
+  "git_dirty_tracked": false,
+  "python": "3.12.15",
+  "platform": "macOS-26.4-arm64-arm-64bit",
+  "machine": "arm64",
+  "chip": "Apple M4",
+  "logical_cpus": 10,
+  "numpy": "2.5.4",
+  "torch": "2.15.0",
+  "mujoco": "3.16.0",
+  "argv": [
+   "experiments/08-physics-informed-dynamics/scripts/freeze_selection.py"
+  ]
+ },
+ "amendments": [
+  {
+   "date": "2026-11-28",
+   "change": "train_common.patience 8 -> 40 (no early stopping; best validation epoch still selected)",
+   "evidence": "validation only: 25/50 completed runs early-stopped after transient 10-step rollout blow-ups at high learning rate (e.g. main/physics/s3 val 0.63 -> 9.9e3 -> 5.3e6), leaving seeds of one config between 0.36 and 0.72; no test/OOD split had been read",
+   "equivalence": "training is deterministic per seed and early stopping only truncates, so runs that completed all 40 epochs are identical under the amendment and are retained; 25 truncated runs moved to study-v1/superseded-patience8/ and retrained",
+   "loss_design_check": "history one-step selection run is retrained without early stopping to confirm the 10-step choice; other decisions cannot change because extra epochs can only lower a run's minimum",
+   "superseded_runs": [
+    "ablation/physics-train-horizon-10/s1",
+    "ablation/physics-train-horizon-10/s2",
+    "main/delta/s0",
+    "main/delta/s1",
+    "main/delta/s2",
+    "main/delta/s3",
+    "main/delta/s4",
+    "main/direct/s1",
+    "main/physics/s3",
+    "main/physics/s4",
+    "sample/delta/f005/s0",
+    "sample/delta/f005/s1",
+    "sample/delta/f005/s2",
+    "sample/delta/f010/s0",
+    "sample/delta/f010/s1",
+    "sample/delta/f010/s2",
+    "sample/delta/f025/s0",
+    "sample/delta/f025/s1",
+    "sample/delta/f025/s2",
+    "sample/delta/f050/s0",
+    "sample/delta/f050/s1",
+    "sample/delta/f050/s2",
+    "sample/history/f005/s0",
+    "sample/history/f005/s1",
+    "sample/history/f005/s2"
+   ]
+  }
+ ]
+}

@@ -16,7 +16,8 @@ from physics_informed_dynamics.models import ModelConfig
 from physics_informed_dynamics.provenance import provenance
 from physics_informed_dynamics.training import TrainConfig, train_model
 
-TRAIN_COMMON = {"max_epochs": 40, "patience": 8, "grad_clip": 10.0, "device": "cpu"}
+TRAIN_COMMON = {"max_epochs": 40, "patience": 40,  # amended 2026-11-28 (was 8)
+                "grad_clip": 10.0, "device": "cpu"}
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--threads", type=int, default=8)
