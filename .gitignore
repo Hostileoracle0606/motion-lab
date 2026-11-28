@@ -68,3 +68,7 @@ data/processed/
 
 # Versioned showcase media
 !assets/p_vs_pd_side_by_side.gif
+
+# Experiment 08: regenerable arrays and run outputs (manifests are committed)
+experiments/08-physics-informed-dynamics/data/**/*.npz
+experiments/08-physics-informed-dynamics/results/**/weights.pt

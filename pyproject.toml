@@ -31,6 +31,7 @@ testpaths = [
     "experiments/03-forward-dynamics/tests",
     "experiments/04-learned-dynamics/tests",
     "experiments/05-model-predictive-control/tests",
+    "experiments/08-physics-informed-dynamics/tests",
 ]
 
 [tool.hatch.build.targets.wheel]
@@ -40,4 +41,5 @@ packages = [
     "experiments/03-forward-dynamics/src/forward_dynamics",
     "experiments/04-learned-dynamics/src/learned_dynamics",
     "experiments/05-model-predictive-control/src/model_predictive_control",
+    "experiments/08-physics-informed-dynamics/src/physics_informed_dynamics",
 ]
