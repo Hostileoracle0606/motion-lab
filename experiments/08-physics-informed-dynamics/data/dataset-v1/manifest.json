@@ -150,12 +150,12 @@
    "--config",
    "experiments/08-physics-informed-dynamics/configs/dataset-v1.toml",
    "--output",
-   "experiments/08-physics-informed-dynamics/data/dataset-v1"
+   "experiments/08-physics-informed-dynamics/data/rebuild"
   ],
   "chip": "Apple M4",
   "git_branch": "codex/experiment-08-physics-informed-dynamics",
-  "git_commit": "318834731bb5467ed5a29f74173fa39c8cd9c312",
-  "git_dirty_tracked": true,
+  "git_commit": "fbf5e001c4397ccc323370b618c3d8316592e5ce",
+  "git_dirty_tracked": false,
   "logical_cpus": 10,
   "machine": "arm64",
   "mujoco": "3.16.0",
