@@ -347,7 +347,8 @@ def main():
         for r in rows:
             t = r["timings"]
             acc = r.get("accuracy_test_id", {}).get("rollout10_position_rmse")
-            md.append(f"| {r['variant']} | {r['device']} | {r['threads']} | {r['parameters']} | "
+            params = "packed int8" if "int8" in r["variant"] else r["parameters"]
+            md.append(f"| {r['variant']} | {r['device']} | {r['threads']} | {params} | "
                       f"{r['size_bytes'] / 1024:.1f} | {t['step_b1']['median_us']:.1f} / {t['step_b1']['p95_us']:.1f} | "
                       f"{t['step_b4096']['throughput_rows_per_s']:.3g} | {t['mpc_preview_32x30']['median_us']:.0f} | "
                       f"{'n/a' if acc is None else f'{acc:.4f}'} |")
