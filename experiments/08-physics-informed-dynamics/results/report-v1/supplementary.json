@@ -1,0 +1,502 @@
+{
+ "comparisons": {
+  "test_id": {
+   "windows": 2603,
+   "scenarios": 75,
+   "history_vs_delta": {
+    "estimate": 0.4879797823605668,
+    "ci_low": 0.418831465540778,
+    "ci_high": 0.542290590855308,
+    "clusters": 75,
+    "probability_positive": 1.0,
+    "model": "main/history",
+    "model_seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "baseline": "main/delta",
+    "baseline_seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "model_rmse": 0.004825107270053621,
+    "baseline_rmse": 0.009423665519105503,
+    "metric": "10-step position RMSE (rad), seed-averaged squared error"
+   },
+   "history_vs_physics": {
+    "estimate": 0.53581094822409,
+    "ci_low": 0.4877673810434493,
+    "ci_high": 0.5748886957594067,
+    "clusters": 75,
+    "probability_positive": 1.0,
+    "model": "main/history",
+    "model_seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "baseline": "main/physics",
+    "baseline_seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "model_rmse": 0.004825107270053621,
+    "baseline_rmse": 0.010394702872878117,
+    "metric": "10-step position RMSE (rad), seed-averaged squared error"
+   },
+   "history_10pct_vs_delta_full": {
+    "estimate": 0.40428543989464727,
+    "ci_low": 0.3206184873405815,
+    "ci_high": 0.4691388446476573,
+    "clusters": 75,
+    "probability_positive": 1.0,
+    "model": "sample/history/f010",
+    "model_seeds": [
+     0,
+     1,
+     2
+    ],
+    "baseline": "main/delta",
+    "baseline_seeds": [
+     0,
+     1,
+     2
+    ],
+    "model_rmse": 0.005617356559461631,
+    "baseline_rmse": 0.009429610984274406,
+    "metric": "10-step position RMSE (rad), seed-averaged squared error"
+   },
+   "physics_h10_vs_physics_h1": {
+    "estimate": 0.0008028933819917983,
+    "ci_low": -0.02022628763020299,
+    "ci_high": 0.022311565604158173,
+    "clusters": 75,
+    "probability_positive": 0.526,
+    "model": "ablation/physics-train-horizon-10",
+    "model_seeds": [
+     0,
+     1,
+     2
+    ],
+    "baseline": "main/physics",
+    "baseline_seeds": [
+     0,
+     1,
+     2
+    ],
+    "model_rmse": 0.009269804425169064,
+    "baseline_rmse": 0.009277253070262241,
+    "metric": "10-step position RMSE (rad), seed-averaged squared error"
+   },
+   "physics_h10_vs_delta_h10": {
+    "estimate": 0.016947311969905066,
+    "ci_low": -0.0004607877630734334,
+    "ci_high": 0.03240615352459405,
+    "clusters": 75,
+    "probability_positive": 0.9725,
+    "model": "ablation/physics-train-horizon-10",
+    "model_seeds": [
+     0,
+     1,
+     2
+    ],
+    "baseline": "main/delta",
+    "baseline_seeds": [
+     0,
+     1,
+     2
+    ],
+    "model_rmse": 0.009269804425169064,
+    "baseline_rmse": 0.009429610984274406,
+    "metric": "10-step position RMSE (rad), seed-averaged squared error"
+   },
+   "mixed_vs_single_policy": {
+    "estimate": 0.5564493698965625,
+    "ci_low": 0.44150699155342904,
+    "ci_high": 0.6380627589898688,
+    "clusters": 75,
+    "probability_positive": 1.0,
+    "model": "ablation/physics-mixed-matched",
+    "model_seeds": [
+     0,
+     1,
+     2
+    ],
+    "baseline": "ablation/physics-single-policy",
+    "baseline_seeds": [
+     0,
+     1,
+     2
+    ],
+    "model_rmse": 0.009515769221245828,
+    "baseline_rmse": 0.021453625754125787,
+    "metric": "10-step position RMSE (rad), seed-averaged squared error"
+   }
+  },
+  "ood_mass_interp": {
+   "windows": 2093,
+   "scenarios": 50,
+   "history_vs_delta": {
+    "estimate": 0.18928218247425266,
+    "ci_low": 0.08739797835530022,
+    "ci_high": 0.28999608199897586,
+    "clusters": 50,
+    "probability_positive": 1.0,
+    "model": "main/history",
+    "model_seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "baseline": "main/delta",
+    "baseline_seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "model_rmse": 0.00294418609917339,
+    "baseline_rmse": 0.0036315793677248083,
+    "metric": "10-step position RMSE (rad), seed-averaged squared error"
+   },
+   "history_vs_physics": {
+    "estimate": 0.39573766369950214,
+    "ci_low": 0.29251671624885867,
+    "ci_high": 0.4768027851851547,
+    "clusters": 50,
+    "probability_positive": 1.0,
+    "model": "main/history",
+    "model_seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "baseline": "main/physics",
+    "baseline_seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "model_rmse": 0.00294418609917339,
+    "baseline_rmse": 0.00487236407484655,
+    "metric": "10-step position RMSE (rad), seed-averaged squared error"
+   }
+  },
+  "ood_params_extrap": {
+   "windows": 1562,
+   "scenarios": 50,
+   "history_vs_delta": {
+    "estimate": 0.42081682654951924,
+    "ci_low": 0.3462781896971152,
+    "ci_high": 0.4826289340258437,
+    "clusters": 50,
+    "probability_positive": 1.0,
+    "model": "main/history",
+    "model_seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "baseline": "main/delta",
+    "baseline_seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "model_rmse": 0.007721560510454344,
+    "baseline_rmse": 0.013331810840520774,
+    "metric": "10-step position RMSE (rad), seed-averaged squared error"
+   },
+   "history_vs_physics": {
+    "estimate": 0.4806978566020028,
+    "ci_low": 0.41844213631300603,
+    "ci_high": 0.5354839248031462,
+    "clusters": 50,
+    "probability_positive": 1.0,
+    "model": "main/history",
+    "model_seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "baseline": "main/physics",
+    "baseline_seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "model_rmse": 0.007721560510454344,
+    "baseline_rmse": 0.014869109647668986,
+    "metric": "10-step position RMSE (rad), seed-averaged squared error"
+   }
+  },
+  "ood_initial_state": {
+   "windows": 1843,
+   "scenarios": 50,
+   "history_vs_delta": {
+    "estimate": 0.5158582537400779,
+    "ci_low": 0.4221286782476181,
+    "ci_high": 0.5811605804148473,
+    "clusters": 50,
+    "probability_positive": 1.0,
+    "model": "main/history",
+    "model_seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "baseline": "main/delta",
+    "baseline_seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "model_rmse": 0.005196025574497119,
+    "baseline_rmse": 0.010732446880768505,
+    "metric": "10-step position RMSE (rad), seed-averaged squared error"
+   },
+   "history_vs_physics": {
+    "estimate": 0.7435768485163938,
+    "ci_low": 0.5175161052397388,
+    "ci_high": 0.8399412526669039,
+    "clusters": 50,
+    "probability_positive": 1.0,
+    "model": "main/history",
+    "model_seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "baseline": "main/physics",
+    "baseline_seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "model_rmse": 0.005196025574497119,
+    "baseline_rmse": 0.020263480674167257,
+    "metric": "10-step position RMSE (rad), seed-averaged squared error"
+   }
+  },
+  "ood_actions": {
+   "windows": 1628,
+   "scenarios": 50,
+   "history_vs_delta": {
+    "estimate": 0.423013690620631,
+    "ci_low": 0.32441619784263825,
+    "ci_high": 0.4999983895356724,
+    "clusters": 50,
+    "probability_positive": 1.0,
+    "model": "main/history",
+    "model_seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "baseline": "main/delta",
+    "baseline_seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "model_rmse": 0.006875628577417726,
+    "baseline_rmse": 0.011916450123077349,
+    "metric": "10-step position RMSE (rad), seed-averaged squared error"
+   },
+   "history_vs_physics": {
+    "estimate": 0.4623458310478623,
+    "ci_low": 0.37937932377437694,
+    "ci_high": 0.5292962560225961,
+    "clusters": 50,
+    "probability_positive": 1.0,
+    "model": "main/history",
+    "model_seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "baseline": "main/physics",
+    "baseline_seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "model_rmse": 0.006875628577417726,
+    "baseline_rmse": 0.012788199133316493,
+    "metric": "10-step position RMSE (rad), seed-averaged squared error"
+   }
+  },
+  "ood_noise": {
+   "windows": 1487,
+   "scenarios": 50,
+   "history_vs_delta": {
+    "estimate": -0.01957929572814554,
+    "ci_low": -0.13945210588031923,
+    "ci_high": 0.06737114617305597,
+    "clusters": 49,
+    "probability_positive": 0.3445,
+    "model": "main/history",
+    "model_seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "baseline": "main/delta",
+    "baseline_seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "model_rmse": 0.013302589229486657,
+    "baseline_rmse": 0.013047135505028517,
+    "metric": "10-step position RMSE (rad), seed-averaged squared error"
+   },
+   "history_vs_physics": {
+    "estimate": 0.024544629220110692,
+    "ci_low": -0.07398444741113956,
+    "ci_high": 0.09929668635928818,
+    "clusters": 49,
+    "probability_positive": 0.6885,
+    "model": "main/history",
+    "model_seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "baseline": "main/physics",
+    "baseline_seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "model_rmse": 0.013302589229486657,
+    "baseline_rmse": 0.013637311995987129,
+    "metric": "10-step position RMSE (rad), seed-averaged squared error"
+   }
+  },
+  "ood_disturbance": {
+   "windows": 1785,
+   "scenarios": 50,
+   "history_vs_delta": {
+    "estimate": 0.35731451514035084,
+    "ci_low": 0.3116154979749757,
+    "ci_high": 0.39961589407085074,
+    "clusters": 50,
+    "probability_positive": 1.0,
+    "model": "main/history",
+    "model_seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "baseline": "main/delta",
+    "baseline_seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "model_rmse": 0.006944273495414977,
+    "baseline_rmse": 0.010805088428178022,
+    "metric": "10-step position RMSE (rad), seed-averaged squared error"
+   },
+   "history_vs_physics": {
+    "estimate": 0.3965019106563338,
+    "ci_low": 0.35728357805025324,
+    "ci_high": 0.4353063521554658,
+    "clusters": 50,
+    "probability_positive": 1.0,
+    "model": "main/history",
+    "model_seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "baseline": "main/physics",
+    "baseline_seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "model_rmse": 0.006944273495414977,
+    "baseline_rmse": 0.011506703364988637,
+    "metric": "10-step position RMSE (rad), seed-averaged squared error"
+   }
+  }
+ },
+ "provenance": {
+  "git_commit": "d49ffa4885f6094e1ba803ad5c0bd3b8e6f6b523",
+  "git_branch": "codex/experiment-08-physics-informed-dynamics",
+  "git_dirty_tracked": false,
+  "python": "3.12.15",
+  "platform": "macOS-26.4-arm64-arm-64bit",
+  "machine": "arm64",
+  "chip": "Apple M4",
+  "logical_cpus": 10,
+  "numpy": "2.5.4",
+  "torch": "2.15.0",
+  "mujoco": "3.16.0",
+  "argv": [
+   "experiments/08-physics-informed-dynamics/scripts/supplementary.py",
+   "--final"
+  ]
+ },
+ "windows": "evaluate.py rollout membership: starts t in [16, T-100], stride 5; horizon 10"
+}

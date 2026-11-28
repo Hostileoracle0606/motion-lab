@@ -1,0 +1,63 @@
+# Experiment 08 domain-randomized transition dataset, schema v1.
+# Every split is a set of whole *scenarios*: one physical-parameter draw and
+# one policy configuration. Each scenario contributes `episodes_per_scenario`
+# episodes with different initial states and action noise. No scenario,
+# episode or window is shared between splits.
+schema_version = 1
+dataset_version = "exp08-dataset-v1"
+seed = 20261127
+episodes_per_scenario = 2
+episode_steps = [100, 300]          # inclusive range of control steps
+
+# In-distribution sampling ranges (train / validation / test_id).
+[distributions.id]
+mass_kg = [0.6, 1.8]
+mass_exclude_kg = [1.05, 1.35]      # held out for interpolation OOD
+damping = [0.02, 0.12]
+friction_nm = [0.0, 0.12]
+friction_zero_probability = 0.3
+position0_rad = [-1.2, 1.2]
+velocity0_rad_s = [-2.0, 2.0]
+initial_state_symmetric_abs = false
+noise_level_rad = [0.0, 0.002]      # sigma_q; sigma_v = 10 * sigma_q
+disturbance_probability = 0.25
+disturbance_amplitude_nm = [0.05, 0.3]
+families = ["piecewise_uniform", "ornstein_uhlenbeck", "pd_tracking"]
+
+[splits.train]
+scenarios = 300
+[splits.validation]
+scenarios = 50
+[splits.test_id]
+scenarios = 75
+
+# Out-of-distribution splits override only the named fields of `id`.
+[splits.ood_mass_interp]
+scenarios = 50
+kind = "interpolation"
+overrides = { mass_kg = [1.05, 1.35], mass_exclude_kg = [] }
+
+[splits.ood_params_extrap]
+scenarios = 50
+kind = "extrapolation"
+overrides = { mass_kg = [2.0, 2.8], mass_exclude_kg = [], damping = [0.12, 0.2], friction_nm = [0.12, 0.2], friction_zero_probability = 0.0 }
+
+[splits.ood_initial_state]
+scenarios = 50
+kind = "extrapolation"
+overrides = { position0_rad = [1.25, 1.5], velocity0_rad_s = [2.5, 5.0], initial_state_symmetric_abs = true }
+
+[splits.ood_actions]
+scenarios = 50
+kind = "extrapolation"
+overrides = { families = ["chirp", "bang_bang"] }
+
+[splits.ood_noise]
+scenarios = 50
+kind = "extrapolation"
+overrides = { noise_level_rad = [0.004, 0.008] }
+
+[splits.ood_disturbance]
+scenarios = 50
+kind = "extrapolation"
+overrides = { disturbance_probability = 1.0, disturbance_amplitude_nm = [0.5, 1.0] }

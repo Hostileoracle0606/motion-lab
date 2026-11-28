@@ -1,0 +1,88 @@
+{
+ "conditions": {
+  "nominal": {
+   "mass": 1.0,
+   "damping": 0.05,
+   "friction": 0.0,
+   "disturbance": false
+  },
+  "heavy": {
+   "mass": 1.8,
+   "damping": 0.05,
+   "friction": 0.0,
+   "disturbance": false
+  },
+  "friction": {
+   "mass": 1.0,
+   "damping": 0.05,
+   "friction": 0.1,
+   "disturbance": false
+  },
+  "heavy_friction_extrap": {
+   "mass": 2.4,
+   "damping": 0.15,
+   "friction": 0.15,
+   "disturbance": false
+  },
+  "disturbance": {
+   "mass": 1.0,
+   "damping": 0.05,
+   "friction": 0.0,
+   "disturbance": true
+  }
+ },
+ "weights": {
+  "position": 1.0,
+  "velocity": 0.1,
+  "effort": 0.002,
+  "terminal_position": 20.0
+ },
+ "pd": {
+  "kp": 2.0,
+  "kd": 1.3
+ },
+ "integral": {
+  "integral_gain": 0.1,
+  "integral_limit_nm": 0.12
+ },
+ "horizon": 30,
+ "candidates": 32,
+ "steps": 300,
+ "cases_per_condition": 30,
+ "tolerances": {
+  "position_tolerance_rad": 0.05,
+  "velocity_tolerance_rad_s": 0.1,
+  "hold_steps": 25
+ },
+ "arms": [
+  "pd",
+  "integral_pd",
+  "mpc_rk4",
+  "mpc_learned:main/physics/s0",
+  "mpc_learned:main/physics/s1",
+  "mpc_learned:main/physics/s2",
+  "mpc_learned:main/history/s0",
+  "mpc_learned:main/history/s1",
+  "mpc_learned:main/history/s2"
+ ],
+ "episodes": 1350,
+ "provenance": {
+  "git_commit": "db966cbcc2377a4ab227eee3937d0769ab01eb05",
+  "git_branch": "codex/experiment-08-physics-informed-dynamics",
+  "git_dirty_tracked": false,
+  "python": "3.12.15",
+  "platform": "macOS-26.4-arm64-arm-64bit",
+  "machine": "arm64",
+  "chip": "Apple M4",
+  "logical_cpus": 10,
+  "numpy": "2.5.4",
+  "torch": "2.15.0",
+  "mujoco": "3.16.0",
+  "argv": [
+   "experiments/08-physics-informed-dynamics/scripts/run_control.py",
+   "--final",
+   "--workers",
+   "8"
+  ]
+ }
+}

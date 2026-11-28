@@ -1,0 +1,2551 @@
+[
+ {
+  "run_id": "main/direct/s0",
+  "group": "main",
+  "model": {
+   "family": "direct",
+   "hidden": 256,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.004430207662603497,
+   "weight_decay": 3.506906677289489e-06,
+   "batch_size": 128,
+   "train_horizon": 1,
+   "seed": 0
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "main/direct/s1",
+  "group": "main",
+  "model": {
+   "family": "direct",
+   "hidden": 256,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.004430207662603497,
+   "weight_decay": 3.506906677289489e-06,
+   "batch_size": 128,
+   "train_horizon": 1,
+   "seed": 1
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "main/direct/s2",
+  "group": "main",
+  "model": {
+   "family": "direct",
+   "hidden": 256,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.004430207662603497,
+   "weight_decay": 3.506906677289489e-06,
+   "batch_size": 128,
+   "train_horizon": 1,
+   "seed": 2
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "main/direct/s3",
+  "group": "main",
+  "model": {
+   "family": "direct",
+   "hidden": 256,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.004430207662603497,
+   "weight_decay": 3.506906677289489e-06,
+   "batch_size": 128,
+   "train_horizon": 1,
+   "seed": 3
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "main/direct/s4",
+  "group": "main",
+  "model": {
+   "family": "direct",
+   "hidden": 256,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.004430207662603497,
+   "weight_decay": 3.506906677289489e-06,
+   "batch_size": 128,
+   "train_horizon": 1,
+   "seed": 4
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "main/delta/s0",
+  "group": "main",
+  "model": {
+   "family": "delta",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0030164167178143315,
+   "weight_decay": 1.3486282587407736e-06,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "seed": 0
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "main/delta/s1",
+  "group": "main",
+  "model": {
+   "family": "delta",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0030164167178143315,
+   "weight_decay": 1.3486282587407736e-06,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "seed": 1
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "main/delta/s2",
+  "group": "main",
+  "model": {
+   "family": "delta",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0030164167178143315,
+   "weight_decay": 1.3486282587407736e-06,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "seed": 2
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "main/delta/s3",
+  "group": "main",
+  "model": {
+   "family": "delta",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0030164167178143315,
+   "weight_decay": 1.3486282587407736e-06,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "seed": 3
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "main/delta/s4",
+  "group": "main",
+  "model": {
+   "family": "delta",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0030164167178143315,
+   "weight_decay": 1.3486282587407736e-06,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "seed": 4
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "main/physics/s0",
+  "group": "main",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "seed": 0
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "main/physics/s1",
+  "group": "main",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "seed": 1
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "main/physics/s2",
+  "group": "main",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "seed": 2
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "main/physics/s3",
+  "group": "main",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "seed": 3
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "main/physics/s4",
+  "group": "main",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "seed": 4
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "main/history/s0",
+  "group": "main",
+  "model": {
+   "family": "history",
+   "hidden": 128,
+   "depth": 4,
+   "history": 4,
+   "context": 8
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0007378896289875049,
+   "weight_decay": 0.00047022725126678096,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "seed": 0
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "main/history/s1",
+  "group": "main",
+  "model": {
+   "family": "history",
+   "hidden": 128,
+   "depth": 4,
+   "history": 4,
+   "context": 8
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0007378896289875049,
+   "weight_decay": 0.00047022725126678096,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "seed": 1
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "main/history/s2",
+  "group": "main",
+  "model": {
+   "family": "history",
+   "hidden": 128,
+   "depth": 4,
+   "history": 4,
+   "context": 8
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0007378896289875049,
+   "weight_decay": 0.00047022725126678096,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "seed": 2
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "main/history/s3",
+  "group": "main",
+  "model": {
+   "family": "history",
+   "hidden": 128,
+   "depth": 4,
+   "history": 4,
+   "context": 8
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0007378896289875049,
+   "weight_decay": 0.00047022725126678096,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "seed": 3
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "main/history/s4",
+  "group": "main",
+  "model": {
+   "family": "history",
+   "hidden": 128,
+   "depth": 4,
+   "history": 4,
+   "context": 8
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0007378896289875049,
+   "weight_decay": 0.00047022725126678096,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "seed": 4
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "sample/direct/f005/s0",
+  "group": "sample",
+  "model": {
+   "family": "direct",
+   "hidden": 256,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.004430207662603497,
+   "weight_decay": 3.506906677289489e-06,
+   "batch_size": 128,
+   "train_horizon": 1,
+   "updates_per_epoch": 827,
+   "seed": 0
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.05
+  }
+ },
+ {
+  "run_id": "sample/direct/f005/s1",
+  "group": "sample",
+  "model": {
+   "family": "direct",
+   "hidden": 256,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.004430207662603497,
+   "weight_decay": 3.506906677289489e-06,
+   "batch_size": 128,
+   "train_horizon": 1,
+   "updates_per_epoch": 827,
+   "seed": 1
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.05
+  }
+ },
+ {
+  "run_id": "sample/direct/f005/s2",
+  "group": "sample",
+  "model": {
+   "family": "direct",
+   "hidden": 256,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.004430207662603497,
+   "weight_decay": 3.506906677289489e-06,
+   "batch_size": 128,
+   "train_horizon": 1,
+   "updates_per_epoch": 827,
+   "seed": 2
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.05
+  }
+ },
+ {
+  "run_id": "sample/direct/f010/s0",
+  "group": "sample",
+  "model": {
+   "family": "direct",
+   "hidden": 256,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.004430207662603497,
+   "weight_decay": 3.506906677289489e-06,
+   "batch_size": 128,
+   "train_horizon": 1,
+   "updates_per_epoch": 827,
+   "seed": 0
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.1
+  }
+ },
+ {
+  "run_id": "sample/direct/f010/s1",
+  "group": "sample",
+  "model": {
+   "family": "direct",
+   "hidden": 256,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.004430207662603497,
+   "weight_decay": 3.506906677289489e-06,
+   "batch_size": 128,
+   "train_horizon": 1,
+   "updates_per_epoch": 827,
+   "seed": 1
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.1
+  }
+ },
+ {
+  "run_id": "sample/direct/f010/s2",
+  "group": "sample",
+  "model": {
+   "family": "direct",
+   "hidden": 256,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.004430207662603497,
+   "weight_decay": 3.506906677289489e-06,
+   "batch_size": 128,
+   "train_horizon": 1,
+   "updates_per_epoch": 827,
+   "seed": 2
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.1
+  }
+ },
+ {
+  "run_id": "sample/direct/f025/s0",
+  "group": "sample",
+  "model": {
+   "family": "direct",
+   "hidden": 256,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.004430207662603497,
+   "weight_decay": 3.506906677289489e-06,
+   "batch_size": 128,
+   "train_horizon": 1,
+   "updates_per_epoch": 827,
+   "seed": 0
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.25
+  }
+ },
+ {
+  "run_id": "sample/direct/f025/s1",
+  "group": "sample",
+  "model": {
+   "family": "direct",
+   "hidden": 256,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.004430207662603497,
+   "weight_decay": 3.506906677289489e-06,
+   "batch_size": 128,
+   "train_horizon": 1,
+   "updates_per_epoch": 827,
+   "seed": 1
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.25
+  }
+ },
+ {
+  "run_id": "sample/direct/f025/s2",
+  "group": "sample",
+  "model": {
+   "family": "direct",
+   "hidden": 256,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.004430207662603497,
+   "weight_decay": 3.506906677289489e-06,
+   "batch_size": 128,
+   "train_horizon": 1,
+   "updates_per_epoch": 827,
+   "seed": 2
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.25
+  }
+ },
+ {
+  "run_id": "sample/direct/f050/s0",
+  "group": "sample",
+  "model": {
+   "family": "direct",
+   "hidden": 256,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.004430207662603497,
+   "weight_decay": 3.506906677289489e-06,
+   "batch_size": 128,
+   "train_horizon": 1,
+   "updates_per_epoch": 827,
+   "seed": 0
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.5
+  }
+ },
+ {
+  "run_id": "sample/direct/f050/s1",
+  "group": "sample",
+  "model": {
+   "family": "direct",
+   "hidden": 256,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.004430207662603497,
+   "weight_decay": 3.506906677289489e-06,
+   "batch_size": 128,
+   "train_horizon": 1,
+   "updates_per_epoch": 827,
+   "seed": 1
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.5
+  }
+ },
+ {
+  "run_id": "sample/direct/f050/s2",
+  "group": "sample",
+  "model": {
+   "family": "direct",
+   "hidden": 256,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.004430207662603497,
+   "weight_decay": 3.506906677289489e-06,
+   "batch_size": 128,
+   "train_horizon": 1,
+   "updates_per_epoch": 827,
+   "seed": 2
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.5
+  }
+ },
+ {
+  "run_id": "sample/delta/f005/s0",
+  "group": "sample",
+  "model": {
+   "family": "delta",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0030164167178143315,
+   "weight_decay": 1.3486282587407736e-06,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "updates_per_epoch": 414,
+   "seed": 0
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.05
+  }
+ },
+ {
+  "run_id": "sample/delta/f005/s1",
+  "group": "sample",
+  "model": {
+   "family": "delta",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0030164167178143315,
+   "weight_decay": 1.3486282587407736e-06,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "updates_per_epoch": 414,
+   "seed": 1
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.05
+  }
+ },
+ {
+  "run_id": "sample/delta/f005/s2",
+  "group": "sample",
+  "model": {
+   "family": "delta",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0030164167178143315,
+   "weight_decay": 1.3486282587407736e-06,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "updates_per_epoch": 414,
+   "seed": 2
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.05
+  }
+ },
+ {
+  "run_id": "sample/delta/f010/s0",
+  "group": "sample",
+  "model": {
+   "family": "delta",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0030164167178143315,
+   "weight_decay": 1.3486282587407736e-06,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "updates_per_epoch": 414,
+   "seed": 0
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.1
+  }
+ },
+ {
+  "run_id": "sample/delta/f010/s1",
+  "group": "sample",
+  "model": {
+   "family": "delta",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0030164167178143315,
+   "weight_decay": 1.3486282587407736e-06,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "updates_per_epoch": 414,
+   "seed": 1
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.1
+  }
+ },
+ {
+  "run_id": "sample/delta/f010/s2",
+  "group": "sample",
+  "model": {
+   "family": "delta",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0030164167178143315,
+   "weight_decay": 1.3486282587407736e-06,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "updates_per_epoch": 414,
+   "seed": 2
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.1
+  }
+ },
+ {
+  "run_id": "sample/delta/f025/s0",
+  "group": "sample",
+  "model": {
+   "family": "delta",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0030164167178143315,
+   "weight_decay": 1.3486282587407736e-06,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "updates_per_epoch": 414,
+   "seed": 0
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.25
+  }
+ },
+ {
+  "run_id": "sample/delta/f025/s1",
+  "group": "sample",
+  "model": {
+   "family": "delta",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0030164167178143315,
+   "weight_decay": 1.3486282587407736e-06,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "updates_per_epoch": 414,
+   "seed": 1
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.25
+  }
+ },
+ {
+  "run_id": "sample/delta/f025/s2",
+  "group": "sample",
+  "model": {
+   "family": "delta",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0030164167178143315,
+   "weight_decay": 1.3486282587407736e-06,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "updates_per_epoch": 414,
+   "seed": 2
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.25
+  }
+ },
+ {
+  "run_id": "sample/delta/f050/s0",
+  "group": "sample",
+  "model": {
+   "family": "delta",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0030164167178143315,
+   "weight_decay": 1.3486282587407736e-06,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "updates_per_epoch": 414,
+   "seed": 0
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.5
+  }
+ },
+ {
+  "run_id": "sample/delta/f050/s1",
+  "group": "sample",
+  "model": {
+   "family": "delta",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0030164167178143315,
+   "weight_decay": 1.3486282587407736e-06,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "updates_per_epoch": 414,
+   "seed": 1
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.5
+  }
+ },
+ {
+  "run_id": "sample/delta/f050/s2",
+  "group": "sample",
+  "model": {
+   "family": "delta",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0030164167178143315,
+   "weight_decay": 1.3486282587407736e-06,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "updates_per_epoch": 414,
+   "seed": 2
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.5
+  }
+ },
+ {
+  "run_id": "sample/physics/f005/s0",
+  "group": "sample",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "updates_per_epoch": 414,
+   "seed": 0
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.05
+  }
+ },
+ {
+  "run_id": "sample/physics/f005/s1",
+  "group": "sample",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "updates_per_epoch": 414,
+   "seed": 1
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.05
+  }
+ },
+ {
+  "run_id": "sample/physics/f005/s2",
+  "group": "sample",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "updates_per_epoch": 414,
+   "seed": 2
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.05
+  }
+ },
+ {
+  "run_id": "sample/physics/f010/s0",
+  "group": "sample",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "updates_per_epoch": 414,
+   "seed": 0
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.1
+  }
+ },
+ {
+  "run_id": "sample/physics/f010/s1",
+  "group": "sample",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "updates_per_epoch": 414,
+   "seed": 1
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.1
+  }
+ },
+ {
+  "run_id": "sample/physics/f010/s2",
+  "group": "sample",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "updates_per_epoch": 414,
+   "seed": 2
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.1
+  }
+ },
+ {
+  "run_id": "sample/physics/f025/s0",
+  "group": "sample",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "updates_per_epoch": 414,
+   "seed": 0
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.25
+  }
+ },
+ {
+  "run_id": "sample/physics/f025/s1",
+  "group": "sample",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "updates_per_epoch": 414,
+   "seed": 1
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.25
+  }
+ },
+ {
+  "run_id": "sample/physics/f025/s2",
+  "group": "sample",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "updates_per_epoch": 414,
+   "seed": 2
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.25
+  }
+ },
+ {
+  "run_id": "sample/physics/f050/s0",
+  "group": "sample",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "updates_per_epoch": 414,
+   "seed": 0
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.5
+  }
+ },
+ {
+  "run_id": "sample/physics/f050/s1",
+  "group": "sample",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "updates_per_epoch": 414,
+   "seed": 1
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.5
+  }
+ },
+ {
+  "run_id": "sample/physics/f050/s2",
+  "group": "sample",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "updates_per_epoch": 414,
+   "seed": 2
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.5
+  }
+ },
+ {
+  "run_id": "sample/history/f005/s0",
+  "group": "sample",
+  "model": {
+   "family": "history",
+   "hidden": 128,
+   "depth": 4,
+   "history": 4,
+   "context": 8
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0007378896289875049,
+   "weight_decay": 0.00047022725126678096,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "updates_per_epoch": 414,
+   "seed": 0
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.05
+  }
+ },
+ {
+  "run_id": "sample/history/f005/s1",
+  "group": "sample",
+  "model": {
+   "family": "history",
+   "hidden": 128,
+   "depth": 4,
+   "history": 4,
+   "context": 8
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0007378896289875049,
+   "weight_decay": 0.00047022725126678096,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "updates_per_epoch": 414,
+   "seed": 1
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.05
+  }
+ },
+ {
+  "run_id": "sample/history/f005/s2",
+  "group": "sample",
+  "model": {
+   "family": "history",
+   "hidden": 128,
+   "depth": 4,
+   "history": 4,
+   "context": 8
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0007378896289875049,
+   "weight_decay": 0.00047022725126678096,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "updates_per_epoch": 414,
+   "seed": 2
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.05
+  }
+ },
+ {
+  "run_id": "sample/history/f010/s0",
+  "group": "sample",
+  "model": {
+   "family": "history",
+   "hidden": 128,
+   "depth": 4,
+   "history": 4,
+   "context": 8
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0007378896289875049,
+   "weight_decay": 0.00047022725126678096,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "updates_per_epoch": 414,
+   "seed": 0
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.1
+  }
+ },
+ {
+  "run_id": "sample/history/f010/s1",
+  "group": "sample",
+  "model": {
+   "family": "history",
+   "hidden": 128,
+   "depth": 4,
+   "history": 4,
+   "context": 8
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0007378896289875049,
+   "weight_decay": 0.00047022725126678096,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "updates_per_epoch": 414,
+   "seed": 1
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.1
+  }
+ },
+ {
+  "run_id": "sample/history/f010/s2",
+  "group": "sample",
+  "model": {
+   "family": "history",
+   "hidden": 128,
+   "depth": 4,
+   "history": 4,
+   "context": 8
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0007378896289875049,
+   "weight_decay": 0.00047022725126678096,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "updates_per_epoch": 414,
+   "seed": 2
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.1
+  }
+ },
+ {
+  "run_id": "sample/history/f025/s0",
+  "group": "sample",
+  "model": {
+   "family": "history",
+   "hidden": 128,
+   "depth": 4,
+   "history": 4,
+   "context": 8
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0007378896289875049,
+   "weight_decay": 0.00047022725126678096,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "updates_per_epoch": 414,
+   "seed": 0
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.25
+  }
+ },
+ {
+  "run_id": "sample/history/f025/s1",
+  "group": "sample",
+  "model": {
+   "family": "history",
+   "hidden": 128,
+   "depth": 4,
+   "history": 4,
+   "context": 8
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0007378896289875049,
+   "weight_decay": 0.00047022725126678096,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "updates_per_epoch": 414,
+   "seed": 1
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.25
+  }
+ },
+ {
+  "run_id": "sample/history/f025/s2",
+  "group": "sample",
+  "model": {
+   "family": "history",
+   "hidden": 128,
+   "depth": 4,
+   "history": 4,
+   "context": 8
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0007378896289875049,
+   "weight_decay": 0.00047022725126678096,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "updates_per_epoch": 414,
+   "seed": 2
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.25
+  }
+ },
+ {
+  "run_id": "sample/history/f050/s0",
+  "group": "sample",
+  "model": {
+   "family": "history",
+   "hidden": 128,
+   "depth": 4,
+   "history": 4,
+   "context": 8
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0007378896289875049,
+   "weight_decay": 0.00047022725126678096,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "updates_per_epoch": 414,
+   "seed": 0
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.5
+  }
+ },
+ {
+  "run_id": "sample/history/f050/s1",
+  "group": "sample",
+  "model": {
+   "family": "history",
+   "hidden": 128,
+   "depth": 4,
+   "history": 4,
+   "context": 8
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0007378896289875049,
+   "weight_decay": 0.00047022725126678096,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "updates_per_epoch": 414,
+   "seed": 1
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.5
+  }
+ },
+ {
+  "run_id": "sample/history/f050/s2",
+  "group": "sample",
+  "model": {
+   "family": "history",
+   "hidden": 128,
+   "depth": 4,
+   "history": 4,
+   "context": 8
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0007378896289875049,
+   "weight_decay": 0.00047022725126678096,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "updates_per_epoch": 414,
+   "seed": 2
+  },
+  "data": {
+   "subset": "fraction",
+   "fraction": 0.5
+  }
+ },
+ {
+  "run_id": "ablation/physics-no-normalization/s0",
+  "group": "ablation",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3,
+   "normalize": false
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "seed": 0
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "ablation/physics-train-horizon-10/s0",
+  "group": "ablation",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "seed": 0
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "ablation/physics-no-weight-decay/s0",
+  "group": "ablation",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 0.0,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "seed": 0
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "ablation/physics-dropout-0.1/s0",
+  "group": "ablation",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3,
+   "dropout": 0.1
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "seed": 0
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "ablation/history-no-physics-prior/s0",
+  "group": "ablation",
+  "model": {
+   "family": "history",
+   "hidden": 128,
+   "depth": 4,
+   "history": 4,
+   "context": 8,
+   "physics_prior": false
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0007378896289875049,
+   "weight_decay": 0.00047022725126678096,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "seed": 0
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "ablation/physics-single-policy/s0",
+  "group": "ablation",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "updates_per_epoch": 414,
+   "seed": 0
+  },
+  "data": {
+   "subset": "family",
+   "family": "pd_tracking"
+  }
+ },
+ {
+  "run_id": "ablation/physics-mixed-matched/s0",
+  "group": "ablation",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "updates_per_epoch": 414,
+   "seed": 0
+  },
+  "data": {
+   "subset": "matched_to_family",
+   "family": "pd_tracking"
+  }
+ },
+ {
+  "run_id": "ablation/physics-no-normalization/s1",
+  "group": "ablation",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3,
+   "normalize": false
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "seed": 1
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "ablation/physics-train-horizon-10/s1",
+  "group": "ablation",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "seed": 1
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "ablation/physics-no-weight-decay/s1",
+  "group": "ablation",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 0.0,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "seed": 1
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "ablation/physics-dropout-0.1/s1",
+  "group": "ablation",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3,
+   "dropout": 0.1
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "seed": 1
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "ablation/history-no-physics-prior/s1",
+  "group": "ablation",
+  "model": {
+   "family": "history",
+   "hidden": 128,
+   "depth": 4,
+   "history": 4,
+   "context": 8,
+   "physics_prior": false
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0007378896289875049,
+   "weight_decay": 0.00047022725126678096,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "seed": 1
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "ablation/physics-single-policy/s1",
+  "group": "ablation",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "updates_per_epoch": 414,
+   "seed": 1
+  },
+  "data": {
+   "subset": "family",
+   "family": "pd_tracking"
+  }
+ },
+ {
+  "run_id": "ablation/physics-mixed-matched/s1",
+  "group": "ablation",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "updates_per_epoch": 414,
+   "seed": 1
+  },
+  "data": {
+   "subset": "matched_to_family",
+   "family": "pd_tracking"
+  }
+ },
+ {
+  "run_id": "ablation/physics-no-normalization/s2",
+  "group": "ablation",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3,
+   "normalize": false
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "seed": 2
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "ablation/physics-train-horizon-10/s2",
+  "group": "ablation",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "seed": 2
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "ablation/physics-no-weight-decay/s2",
+  "group": "ablation",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 0.0,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "seed": 2
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "ablation/physics-dropout-0.1/s2",
+  "group": "ablation",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3,
+   "dropout": 0.1
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "seed": 2
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "ablation/history-no-physics-prior/s2",
+  "group": "ablation",
+  "model": {
+   "family": "history",
+   "hidden": 128,
+   "depth": 4,
+   "history": 4,
+   "context": 8,
+   "physics_prior": false
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.0007378896289875049,
+   "weight_decay": 0.00047022725126678096,
+   "batch_size": 256,
+   "train_horizon": 10,
+   "seed": 2
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "ablation/physics-single-policy/s2",
+  "group": "ablation",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "updates_per_epoch": 414,
+   "seed": 2
+  },
+  "data": {
+   "subset": "family",
+   "family": "pd_tracking"
+  }
+ },
+ {
+  "run_id": "ablation/physics-mixed-matched/s2",
+  "group": "ablation",
+  "model": {
+   "family": "physics",
+   "hidden": 128,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "updates_per_epoch": 414,
+   "seed": 2
+  },
+  "data": {
+   "subset": "matched_to_family",
+   "family": "pd_tracking"
+  }
+ },
+ {
+  "run_id": "compute/physics-w8/s0",
+  "group": "compute",
+  "model": {
+   "family": "physics",
+   "hidden": 8,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "seed": 0
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "compute/physics-w8/s1",
+  "group": "compute",
+  "model": {
+   "family": "physics",
+   "hidden": 8,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "seed": 1
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "compute/physics-w8/s2",
+  "group": "compute",
+  "model": {
+   "family": "physics",
+   "hidden": 8,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "seed": 2
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "compute/physics-w16/s0",
+  "group": "compute",
+  "model": {
+   "family": "physics",
+   "hidden": 16,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "seed": 0
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "compute/physics-w16/s1",
+  "group": "compute",
+  "model": {
+   "family": "physics",
+   "hidden": 16,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "seed": 1
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "compute/physics-w16/s2",
+  "group": "compute",
+  "model": {
+   "family": "physics",
+   "hidden": 16,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "seed": 2
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "compute/physics-w32/s0",
+  "group": "compute",
+  "model": {
+   "family": "physics",
+   "hidden": 32,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "seed": 0
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "compute/physics-w32/s1",
+  "group": "compute",
+  "model": {
+   "family": "physics",
+   "hidden": 32,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "seed": 1
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "compute/physics-w32/s2",
+  "group": "compute",
+  "model": {
+   "family": "physics",
+   "hidden": 32,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "seed": 2
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "compute/physics-w64/s0",
+  "group": "compute",
+  "model": {
+   "family": "physics",
+   "hidden": 64,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "seed": 0
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "compute/physics-w64/s1",
+  "group": "compute",
+  "model": {
+   "family": "physics",
+   "hidden": 64,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "seed": 1
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "compute/physics-w64/s2",
+  "group": "compute",
+  "model": {
+   "family": "physics",
+   "hidden": 64,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "seed": 2
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "compute/physics-w256/s0",
+  "group": "compute",
+  "model": {
+   "family": "physics",
+   "hidden": 256,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "seed": 0
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "compute/physics-w256/s1",
+  "group": "compute",
+  "model": {
+   "family": "physics",
+   "hidden": 256,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "seed": 1
+  },
+  "data": {
+   "subset": "all"
+  }
+ },
+ {
+  "run_id": "compute/physics-w256/s2",
+  "group": "compute",
+  "model": {
+   "family": "physics",
+   "hidden": 256,
+   "depth": 3
+  },
+  "train": {
+   "max_epochs": 40,
+   "patience": 40,
+   "grad_clip": 10.0,
+   "device": "cpu",
+   "learning_rate": 0.001967323378261867,
+   "weight_decay": 5.545745333813595e-07,
+   "batch_size": 256,
+   "train_horizon": 1,
+   "seed": 2
+  },
+  "data": {
+   "subset": "all"
+  }
+ }
+]

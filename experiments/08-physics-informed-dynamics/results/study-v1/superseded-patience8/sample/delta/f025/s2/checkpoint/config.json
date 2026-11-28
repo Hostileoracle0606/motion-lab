@@ -1,0 +1,205 @@
+{
+ "fitted_normalizer": {
+  "action_mean": -0.02350531803090254,
+  "action_std": 1.5332488175024532,
+  "delta_mean": [
+   -0.00029793104789044614,
+   -0.0011376728936704531
+  ],
+  "delta_std": [
+   0.016871489331792174,
+   0.1528738546073656
+  ],
+  "fit_rows": 31374,
+  "residual_mean": [
+   -8.879767743174142e-07,
+   -0.00019026658195893923
+  ],
+  "residual_std": [
+   0.0018045532593704066,
+   0.142909838854515
+  ],
+  "state_mean": [
+   0.010654664247641837,
+   -0.029230434114993355
+  ],
+  "state_std": [
+   0.9887926970413567,
+   1.6786022048723483
+  ]
+ },
+ "model": {
+  "activation": "silu",
+  "context": 16,
+  "depth": 3,
+  "dropout": 0.0,
+  "family": "delta",
+  "hidden": 128,
+  "history": 0,
+  "normalize": true,
+  "physics_prior": true
+ },
+ "normalizer": {
+  "action_mean": -0.02350531803090254,
+  "action_std": 1.5332488175024532,
+  "delta_mean": [
+   -0.00029793104789044614,
+   -0.0011376728936704531
+  ],
+  "delta_std": [
+   0.016871489331792174,
+   0.1528738546073656
+  ],
+  "fit_rows": 31374,
+  "residual_mean": [
+   -8.879767743174142e-07,
+   -0.00019026658195893923
+  ],
+  "residual_std": [
+   0.0018045532593704066,
+   0.142909838854515
+  ],
+  "state_mean": [
+   0.010654664247641837,
+   -0.029230434114993355
+  ],
+  "state_std": [
+   0.9887926970413567,
+   1.6786022048723483
+  ]
+ },
+ "provenance": {
+  "argv": [
+   "experiments/08-physics-informed-dynamics/scripts/run_study.py",
+   "--workers",
+   "4",
+   "--threads",
+   "2"
+  ],
+  "chip": "Apple M4",
+  "git_branch": "codex/experiment-08-physics-informed-dynamics",
+  "git_commit": "a393eeece5b8f0561eac75eb476bee2b041cf67e",
+  "git_dirty_tracked": false,
+  "logical_cpus": 10,
+  "machine": "arm64",
+  "mujoco": "3.16.0",
+  "numpy": "2.5.4",
+  "platform": "macOS-26.4-arm64-arm-64bit",
+  "python": "3.12.15",
+  "torch": "2.15.0"
+ },
+ "run": {
+  "data": {
+   "fraction": 0.25,
+   "subset": "fraction"
+  },
+  "group": "sample",
+  "model": {
+   "depth": 3,
+   "family": "delta",
+   "hidden": 128
+  },
+  "run_id": "sample/delta/f025/s2",
+  "train": {
+   "batch_size": 256,
+   "device": "cpu",
+   "grad_clip": 10.0,
+   "learning_rate": 0.0030164167178143315,
+   "max_epochs": 40,
+   "patience": 8,
+   "seed": 2,
+   "train_horizon": 10,
+   "updates_per_epoch": 414,
+   "weight_decay": 1.3486282587407736e-06
+  }
+ },
+ "train": {
+  "batch_size": 256,
+  "device": "cpu",
+  "grad_clip": 10.0,
+  "learning_rate": 0.0030164167178143315,
+  "max_epochs": 40,
+  "patience": 8,
+  "seed": 2,
+  "train_horizon": 10,
+  "updates_per_epoch": 414,
+  "weight_decay": 1.3486282587407736e-06
+ },
+ "train_scenarios": [
+  "train/s0005",
+  "train/s0011",
+  "train/s0026",
+  "train/s0031",
+  "train/s0032",
+  "train/s0038",
+  "train/s0048",
+  "train/s0052",
+  "train/s0053",
+  "train/s0061",
+  "train/s0067",
+  "train/s0071",
+  "train/s0078",
+  "train/s0081",
+  "train/s0082",
+  "train/s0086",
+  "train/s0089",
+  "train/s0093",
+  "train/s0097",
+  "train/s0098",
+  "train/s0104",
+  "train/s0108",
+  "train/s0110",
+  "train/s0113",
+  "train/s0114",
+  "train/s0127",
+  "train/s0130",
+  "train/s0134",
+  "train/s0135",
+  "train/s0138",
+  "train/s0139",
+  "train/s0140",
+  "train/s0141",
+  "train/s0144",
+  "train/s0148",
+  "train/s0155",
+  "train/s0165",
+  "train/s0168",
+  "train/s0169",
+  "train/s0172",
+  "train/s0173",
+  "train/s0176",
+  "train/s0179",
+  "train/s0182",
+  "train/s0183",
+  "train/s0184",
+  "train/s0186",
+  "train/s0196",
+  "train/s0197",
+  "train/s0199",
+  "train/s0204",
+  "train/s0222",
+  "train/s0223",
+  "train/s0225",
+  "train/s0231",
+  "train/s0236",
+  "train/s0238",
+  "train/s0243",
+  "train/s0246",
+  "train/s0248",
+  "train/s0252",
+  "train/s0253",
+  "train/s0255",
+  "train/s0258",
+  "train/s0259",
+  "train/s0262",
+  "train/s0266",
+  "train/s0267",
+  "train/s0269",
+  "train/s0274",
+  "train/s0280",
+  "train/s0283",
+  "train/s0288",
+  "train/s0292",
+  "train/s0293"
+ ]
+}
