@@ -204,3 +204,15 @@ def test_fused_rk4_prior_is_the_same_map():
     torch.testing.assert_close(rk4_torch_fused(s, u), rk4_torch(s, u), rtol=0, atol=1e-12)
     s32, u32 = s.float(), u.float()
     torch.testing.assert_close(rk4_torch_fused(s32, u32), rk4_torch(s32, u32), rtol=0, atol=2e-6)
+
+
+def test_saturation_keeps_diverged_rollouts_in_the_error():
+    from physics_informed_dynamics.evaluation import saturate
+    pred = np.array([[[0.1, 1.0], [np.nan, np.inf], [1e30, -1e30]]])
+    true = np.zeros_like(pred)
+    err = saturate(pred) - true
+    assert np.isfinite(err).all()
+    np.testing.assert_allclose(err[0, 2], [np.pi, -50.0])
+    s = summarize(err, pred, horizons=(1, 3))
+    assert s["3"]["finite"] == 1 and s["3"]["divergence_rate"] == 1.0
+    assert s["3"]["position_rmse"] == pytest.approx(np.pi)

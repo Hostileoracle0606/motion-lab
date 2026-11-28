@@ -29,6 +29,18 @@ NON_ORACLE_REFERENCE = "rk4_nominal"
 INVALID_POSITION_RAD = 1.65      # beyond any observed soft-limit penetration (max 1.62)
 INVALID_VELOCITY_RAD_S = 30.0
 DIVERGENCE_POSITION_RAD = 0.5
+ENVELOPE = np.array([np.pi, 50.0])  # physically reachable |q| (rad), |v| (rad/s) bound
+
+
+def saturate(pred: np.ndarray) -> np.ndarray:
+    """Map non-finite / out-of-range predictions onto the physical envelope.
+
+    Errors are computed from saturated predictions so a diverged rollout
+    counts as a large, finite error instead of being dropped from RMSE.
+    Divergence and invalid-state rates are computed from raw predictions.
+    """
+    out = np.nan_to_num(pred, nan=np.inf, posinf=np.inf, neginf=-np.inf)
+    return np.clip(out, -ENVELOPE, ENVELOPE)
 
 
 def _inputs(windows: WindowSet, horizon: int):

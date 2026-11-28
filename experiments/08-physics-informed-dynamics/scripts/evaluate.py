@@ -21,7 +21,7 @@ import numpy as np
 
 from physics_informed_dynamics.dataset import load_split
 from physics_informed_dynamics.evaluation import (
-    BASELINES, REFERENCES, baseline_rollout, model_rollout, region_masks, summarize, true_future,
+    BASELINES, REFERENCES, baseline_rollout, saturate, model_rollout, region_masks, summarize, true_future,
 )
 from physics_informed_dynamics.experiment import DATASET, FINAL_SPLITS, RESULTS, set_threads
 from physics_informed_dynamics.provenance import provenance
@@ -34,16 +34,16 @@ OUT = RESULTS / "eval-v1"
 
 
 def errors_record(one_pred, one_true, roll_pred, roll_true):
-    one_err = one_pred[:, 0] - one_true[:, 0]
-    roll_err = roll_pred - roll_true
+    one_err = saturate(one_pred)[:, 0] - one_true[:, 0]
+    roll_err = saturate(roll_pred) - roll_true
     step_rmse = np.sqrt(np.nanmean(roll_err ** 2, axis=0))  # [H,2] compounding curve
-    summary = {"one_step": summarize(one_pred - one_true, one_pred, horizons=(1,))["1"],
+    summary = {"one_step": summarize(saturate(one_pred) - one_true, one_pred, horizons=(1,))["1"],
                "rollout": summarize(roll_err, roll_pred),
                "rollout_step_rmse": step_rmse.tolist()}
     arrays = {"one_step_sq": (one_err ** 2).astype(np.float32),
               "rollout_sq": (roll_err[:, [0, 4, 9, 24, 49, 99]] ** 2).astype(np.float32),
-              "rollout_diverged": (~np.isfinite(roll_err).all(2) |
-                                   (np.abs(np.nan_to_num(roll_err[..., 0], nan=9)) > 0.5)).any(1)}
+              "rollout_diverged": (~np.isfinite(roll_pred).all(2) |
+                                   (np.abs(roll_err[..., 0]) > 0.5)).any(1)}
     return summary, arrays
 
 

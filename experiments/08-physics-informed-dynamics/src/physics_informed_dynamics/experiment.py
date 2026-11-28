@@ -30,4 +30,9 @@ def training_data(train_episodes=None, dataset=DATASET):
 
 def set_threads(n: int) -> None:
     torch.set_num_threads(n)
-    torch.set_num_interop_threads(1)
+    # Inter-op threads can be set once per process; pool workers are reused.
+    if torch.get_num_interop_threads() != 1:
+        try:
+            torch.set_num_interop_threads(1)
+        except RuntimeError:
+            pass

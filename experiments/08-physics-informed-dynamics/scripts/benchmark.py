@@ -24,7 +24,7 @@ import numpy as np
 import torch
 
 from physics_informed_dynamics.dataset import load_split
-from physics_informed_dynamics.evaluation import model_rollout, true_future
+from physics_informed_dynamics.evaluation import model_rollout, saturate, true_future
 from physics_informed_dynamics.experiment import DATASET, RESULTS
 from physics_informed_dynamics.physics import rk4_torch, rk4_torch_fused
 from physics_informed_dynamics.provenance import provenance
@@ -110,7 +110,7 @@ def workloads(model, device, context_width):
 
 def accuracy(model, windows, truth):
     pred = model_rollout(model, windows, 10)
-    e = pred - truth
+    e = saturate(pred) - truth
     return {"rollout10_position_rmse": float(np.sqrt(np.nanmean(e[:, 9, 0] ** 2))),
             "one_step_velocity_rmse": float(np.sqrt(np.nanmean(e[:, 0, 1] ** 2)))}
 

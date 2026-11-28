@@ -1,0 +1,6 @@
+{
+ "history_one_step_val_rollout10_no_early_stop": 2.5659937128298305,
+ "history_ten_step": 0.09998195666997038,
+ "decision_unchanged": true,
+ "selected_epoch": 15
+}
