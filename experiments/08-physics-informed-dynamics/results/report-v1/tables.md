@@ -130,19 +130,19 @@ Hardware: Apple M4, macOS-26.4-arm64-arm-64bit, torch 2.15.0. 50 warm-up + 300 t
 | direct/eager | cpu | 8 | 133122 | 524.8 | 40.5 / 42.0 | 1.28e+06 | 3710 | 0.0102 |
 | direct/eager | mps | 1 | 133122 | 524.8 | 468.3 / 491.9 | 3.68e+06 | 7915 | n/a |
 | direct/torchscript | cpu | 1 | 133122 | 525.0 | 26.1 / 26.7 | 6.29e+05 | 3453 | 0.0102 |
-| direct/int8-dynamic | cpu | 1 | 0 | 139.7 | 163.7 / 174.7 | 1.49e+05 | 10407 | 0.1187 |
+| direct/int8-dynamic | cpu | 1 | packed int8 | 139.7 | 163.7 / 174.7 | 1.49e+05 | 10407 | 0.1187 |
 | delta/eager | cpu | 1 | 33794 | 136.8 | 37.7 / 39.0 | 1.32e+06 | 2355 | 0.0097 |
 | delta/eager | cpu | 8 | 33794 | 136.8 | 38.3 / 39.4 | 2.55e+06 | 2359 | 0.0097 |
 | delta/eager | mps | 1 | 33794 | 136.8 | 280.4 / 340.5 | 5.89e+06 | 7771 | n/a |
 | delta/torchscript | cpu | 1 | 33794 | 137.0 | 23.0 / 23.5 | 1.34e+06 | 1911 | 0.0097 |
-| delta/int8-dynamic | cpu | 1 | 0 | 41.5 | 140.4 / 141.5 | 4.75e+05 | 6168 | 0.0101 |
+| delta/int8-dynamic | cpu | 1 | packed int8 | 41.5 | 140.4 / 141.5 | 4.75e+05 | 6168 | 0.0101 |
 | physics/eager | cpu | 1 | 33794 | 136.8 | 286.1 / 288.8 | 1.18e+06 | 9790 | 0.0095 |
 | physics/eager | cpu | 8 | 33794 | 136.8 | 282.8 / 285.3 | 2.36e+06 | 9745 | 0.0095 |
 | physics/eager | mps | 1 | 33794 | 136.8 | 913.9 / 932.9 | 2.82e+06 | 28889 | n/a |
 | physics/torchscript | cpu | 1 | 33794 | 137.0 | 195.7 / 197.0 | 1.22e+06 | 7066 | 0.0095 |
 | physics/fused-prior | cpu | 1 | 33794 | 136.8 | 45.7 / 46.6 | 1.29e+06 | 2622 | 0.0095 |
 | physics/fused-prior+torchscript | cpu | 1 | 33794 | 137.0 | 25.3 / 25.8 | 9.07e+05 | 2041 | 0.0095 |
-| physics/int8-dynamic | cpu | 1 | 0 | 41.5 | 392.0 / 402.6 | 4.54e+05 | 13372 | 0.0101 |
+| physics/int8-dynamic | cpu | 1 | packed int8 | 41.5 | 392.0 / 402.6 | 4.54e+05 | 13372 | 0.0101 |
 | history/eager | cpu | 1 | 51690 | 208.2 | 289.3 / 291.5 | 9.15e+05 | 10152 | 0.0046 |
 | history/eager | cpu | 8 | 51690 | 208.2 | 284.8 / 286.6 | 1.86e+06 | 10086 | 0.0046 |
 | history/fused-prior | cpu | 1 | 51690 | 208.2 | 56.4 / 62.4 | 9.34e+05 | 3339 | 0.0046 |

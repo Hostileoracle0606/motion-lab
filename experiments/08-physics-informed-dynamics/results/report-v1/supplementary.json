@@ -482,9 +482,9 @@
   }
  },
  "provenance": {
-  "git_commit": "db966cbcc2377a4ab227eee3937d0769ab01eb05",
+  "git_commit": "316b03cd7e42b5f1f6476a7601ef9b71b321a026",
   "git_branch": "codex/experiment-08-physics-informed-dynamics",
-  "git_dirty_tracked": false,
+  "git_dirty_tracked": true,
   "python": "3.12.15",
   "platform": "macOS-26.4-arm64-arm-64bit",
   "machine": "arm64",
